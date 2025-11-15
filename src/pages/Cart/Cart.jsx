@@ -31,7 +31,6 @@ function Cart() {
         }))
         setCartItems(mappedItems)
       } else {
-        // Dados mockados baseados na imagem
         const mockCartItems = [
           {
             id: 1,
@@ -64,7 +63,6 @@ function Cart() {
       console.error('Erro ao carregar carrinho:', err)
       setError('Erro ao carregar carrinho. Tente novamente.')
       
-      // Dados mockados em caso de erro
       const mockCartItems = [
         {
           id: 1,
@@ -115,7 +113,6 @@ function Cart() {
     } catch (err) {
       console.error('Erro ao atualizar quantidade:', err)
       setError('Erro ao atualizar quantidade. Tente novamente.')
-      // Atualizar localmente mesmo em caso de erro
       setCartItems((prevItems) =>
         prevItems.map((item) =>
           item.id === itemId ? { ...item, quantidade: newQuantity } : item
@@ -136,7 +133,6 @@ function Cart() {
     } catch (err) {
       console.error('Erro ao remover item:', err)
       setError('Erro ao remover item. Tente novamente.')
-      // Remover localmente mesmo em caso de erro
       setCartItems((prevItems) => prevItems.filter((item) => item.id !== itemId))
     } finally {
       setLoading(false)
@@ -238,7 +234,12 @@ function Cart() {
               className="cart-button"
               disabled={loading}
               onClick={() => {
-                navigate('/order-summary')
+                navigate('/order-summary', { 
+                  state: { 
+                    cartItems: cartItems,
+                    total: calculateTotal()
+                  } 
+                })
               }}
             >
               Finalizar Compra

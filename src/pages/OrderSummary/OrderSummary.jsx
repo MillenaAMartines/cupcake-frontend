@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation, Link } from 'react-router-dom'
 import { getCart, clearCart } from '../../services/cartService'
 import { createOrder } from '../../services/orderService'
 import './OrderSummary.css'
 
 function OrderSummary() {
   const navigate = useNavigate()
+  const location = useLocation()
   const [orderItems, setOrderItems] = useState([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -14,8 +15,12 @@ function OrderSummary() {
   const SHIPPING_FEE = 10.00
 
   useEffect(() => {
-    loadCartItems()
-  }, [])
+    if (location.state?.cartItems && location.state.cartItems.length > 0) {
+      setOrderItems(location.state.cartItems)
+    } else {
+      loadCartItems()
+    }
+  }, [location.state])
 
   const loadCartItems = async () => {
     setLoading(true)
@@ -85,7 +90,6 @@ function OrderSummary() {
       const response = await createOrder(orderData)
       console.log('Pedido criado com sucesso:', response.data)
       
-      // Limpar carrinho após finalizar pedido
       try {
         await clearCart()
       } catch (clearError) {
@@ -108,6 +112,23 @@ function OrderSummary() {
   return (
     <div className="order-summary-container">
       <div className="order-summary-card">
+        <Link to="/cart" className="back-button">
+          <svg 
+            width="24" 
+            height="24" 
+            viewBox="0 0 24 24" 
+            fill="none" 
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path 
+              d="M15 18L9 12L15 6" 
+              stroke="currentColor" 
+              strokeWidth="2" 
+              strokeLinecap="round" 
+              strokeLinejoin="round"
+            />
+          </svg>
+        </Link>
         <h1 className="order-summary-title">
           <span>Resumo do</span>
           <span>Pedido</span>
