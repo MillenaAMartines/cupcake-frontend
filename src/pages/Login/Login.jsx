@@ -12,9 +12,8 @@ function Login() {
   const [success, setSuccess] = useState('')
 
   const handleSubmit = async (e) => {
+    debugger
     e.preventDefault()
-    setError('')
-    setSuccess('')
     setLoading(true)
 
     try {

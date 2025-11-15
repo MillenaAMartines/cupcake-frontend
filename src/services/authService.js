@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 const api = axios.create({
-  baseURL: 'https://jsonplaceholder.typicode.com',
+  baseURL: import.meta.env.DEV ? '/api' : 'https://jsonplaceholder.typicode.com',
   timeout: 10000,
   headers: {
     'Content-Type': 'application/json',
@@ -31,7 +31,7 @@ api.interceptors.response.use(
 
 export const authService = {
   login: async (email, senha) => {
-    return api.post('/posts', {
+    return api.post('/auth/login', {
       email,
       senha,
     })
