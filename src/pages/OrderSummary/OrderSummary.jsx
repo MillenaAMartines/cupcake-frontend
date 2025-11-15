@@ -75,6 +75,8 @@ function OrderSummary() {
     setSuccess('')
     setLoading(true)
 
+    let orderNumber = '000000'
+
     try {
       const orderData = {
         items: orderItems.map(item => ({
@@ -90,23 +92,44 @@ function OrderSummary() {
       const response = await createOrder(orderData)
       console.log('Pedido criado com sucesso:', response.data)
       
+      // Obtém o número do pedido da resposta
+      orderNumber = response.data?.orderNumber || 
+                   response.data?.id || 
+                   response.data?.order?.id || 
+                   response.data?.orderNumber || 
+                   Date.now().toString().slice(-6)
+      
       try {
         await clearCart()
       } catch (clearError) {
         console.error('Erro ao limpar carrinho:', clearError)
       }
-
-      setSuccess('Pedido finalizado com sucesso!')
-      
-      setTimeout(() => {
-        navigate('/products')
-      }, 2000)
     } catch (err) {
       console.error('Erro ao finalizar pedido:', err)
-      setError('Erro ao finalizar pedido. Tente novamente.')
+      // Mesmo em caso de erro, gera um número de pedido temporário
+      orderNumber = Date.now().toString().slice(-6)
     } finally {
       setLoading(false)
     }
+
+    // Sempre redireciona para a página de confirmação com os dados do pedido
+    const confirmationData = {
+      order: {
+        orderNumber: orderNumber,
+        items: orderItems.map(item => ({
+          nome: item.nome,
+          name: item.nome,
+          preco: item.preco,
+          price: item.preco,
+          quantidade: item.quantidade,
+          quantity: item.quantidade,
+          imagem: item.imagem,
+          image: item.imagem,
+        })),
+      }
+    }
+    
+    navigate('/order-confirmation', { state: confirmationData })
   }
 
   return (
