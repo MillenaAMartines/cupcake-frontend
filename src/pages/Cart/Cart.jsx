@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { getCart, updateCartItem, removeFromCart } from '../../services/cartService'
 import './Cart.css'
 
 function Cart() {
+  const navigate = useNavigate()
   const [cartItems, setCartItems] = useState([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -156,6 +157,23 @@ function Cart() {
   return (
     <div className="cart-container">
       <div className="cart-card">
+        <Link to="/products" className="back-button">
+          <svg 
+            width="24" 
+            height="24" 
+            viewBox="0 0 24 24" 
+            fill="none" 
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path 
+              d="M15 18L9 12L15 6" 
+              stroke="currentColor" 
+              strokeWidth="2" 
+              strokeLinecap="round" 
+              strokeLinejoin="round"
+            />
+          </svg>
+        </Link>
         <h1 className="cart-title">
           <span>Carrinho de</span>
           <span>Compras</span>
@@ -220,11 +238,10 @@ function Cart() {
               className="cart-button"
               disabled={loading}
               onClick={() => {
-                console.log('Selecionar entrega')
-                // Aqui você pode adicionar a navegação para a tela de entrega
+                navigate('/order-summary')
               }}
             >
-              Selecionar Entrega
+              Finalizar Compra
             </button>
           </>
         )}
