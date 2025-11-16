@@ -22,7 +22,7 @@ function ProductDetail() {
     try {
       const response = await getProductById(id)
       
-      const productData = response.data
+      const productData = response.data.product
       const mappedProduct = {
         id: productData.id,
         nome: productData.nome || productData.name || productData.title || 'Cupcake',
@@ -36,16 +36,7 @@ function ProductDetail() {
     } catch (err) {
       console.error('Erro ao carregar produto:', err)
       setError('Erro ao carregar produto. Tente novamente.')
-      
-      const mockProduct = {
-        id: id || 1,
-        nome: 'Cupcake de Morango',
-        preco: 9.90,
-        imagem: 'https://via.placeholder.com/400x400?text=Cupcake+Morango',
-        descricao: 'Delicioso cupcake com massa fofinha de baunilha, coberto com um creme suave de morango e decorado com fruta natural.',
-        ingredientes: 'Farinha de trigo, açúcar, leite, essência de baunilha, ovos, morangos frescos, corante alimentício, fermento em pó e mel.',
-      }
-      setProduct(mockProduct)
+      setProduct(null)
     } finally {
       setLoading(false)
     }

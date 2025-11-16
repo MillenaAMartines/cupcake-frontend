@@ -159,6 +159,25 @@ export function makeServer({ environment = 'development' } = {}) {
           })),
         }
       })
+
+      // Mock do endpoint de detalhe de produto
+      this.get('/products/:id/details', (schema, request) => {
+        const id = request.params.id
+        const product = schema.products.find(id)
+
+        if (!product) {
+          return new Response(404, {}, { message: 'Produto não encontrado' })
+        }
+
+        return {
+          product: {
+            id: parseInt(product.id),
+            nome: product.nome,
+            preco: product.preco,
+            imagem: product.imagem,
+          },
+        }
+      })
     },
   })
 

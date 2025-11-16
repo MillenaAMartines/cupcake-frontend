@@ -6,7 +6,7 @@ export const productService = {
   },
 
   getProductById: async (id) => {
-    return api.get(`/products/${id}`)
+    return api.get(`/products/${id}/details`)
   },
 }
 
