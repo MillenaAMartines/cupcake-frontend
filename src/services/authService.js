@@ -10,6 +10,11 @@ const api = axios.create({
 
 api.interceptors.request.use(
   (config) => {
+    // Adicionar token de autorização se disponível
+    const token = localStorage.getItem('auth_token')
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`
+    }
     return config
   },
   (error) => {
@@ -31,17 +36,28 @@ api.interceptors.response.use(
 
 export const authService = {
   login: async (email, senha) => {
-    return api.post('/auth/login', {
+    const response = await api.post('/auth/login', {
       email,
       senha,
     })
+    // Salvar token no localStorage
+    if (response.data?.token) {
+      localStorage.setItem('auth_token', response.data.token)
+    }
+    return response
   },
 
   logout: async () => {
+    localStorage.removeItem('auth_token')
   },
 
   register: async (userData) => {
-    return api.post('/auth/register', userData)
+    const response = await api.post('/auth/register', userData)
+    // Salvar token no localStorage
+    if (response.data?.token) {
+      localStorage.setItem('auth_token', response.data.token)
+    }
+    return response
   },
 }
 

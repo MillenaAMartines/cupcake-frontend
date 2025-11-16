@@ -68,28 +68,29 @@ function OrderSummary() {
     setLoading(true)
 
     let orderNumber = '000000'
+    let orderResponse = null
 
     try {
+      // Formatar dados no formato esperado pelo contrato
       const orderData = {
         items: orderItems.map(item => ({
           productId: item.productId,
           quantity: item.quantidade,
-          price: item.preco,
         })),
-        subtotal: calculateSubtotal(),
-        shipping: SHIPPING_FEE,
-        total: calculateTotal(),
       }
 
       const response = await createOrder(orderData)
       console.log('Pedido criado com sucesso:', response.data)
       
+      orderResponse = response.data
+      
       // Obtém o número do pedido da resposta
-      orderNumber = response.data?.orderNumber || 
-                   response.data?.id || 
-                   response.data?.order?.id || 
+      orderNumber = response.data?.id || 
                    response.data?.orderNumber || 
+                   response.data?.order?.id || 
                    Date.now().toString().slice(-6)
+      
+      setSuccess('Pedido finalizado com sucesso!')
       
       try {
         clearCart()
@@ -98,30 +99,35 @@ function OrderSummary() {
       }
     } catch (err) {
       console.error('Erro ao finalizar pedido:', err)
+      setError(err.response?.data?.message || 'Erro ao finalizar pedido. Tente novamente.')
       // Mesmo em caso de erro, gera um número de pedido temporário
       orderNumber = Date.now().toString().slice(-6)
     } finally {
       setLoading(false)
     }
 
-    // Sempre redireciona para a página de confirmação com os dados do pedido
-    const confirmationData = {
-      order: {
-        orderNumber: orderNumber,
-        items: orderItems.map(item => ({
-          nome: item.nome,
-          name: item.nome,
-          preco: item.preco,
-          price: item.preco,
-          quantidade: item.quantidade,
-          quantity: item.quantidade,
-          imagem: item.imagem,
-          image: item.imagem,
-        })),
+    // Se houve sucesso, redireciona para a página de confirmação
+    if (orderResponse) {
+      const confirmationData = {
+        order: {
+          orderNumber: orderNumber,
+          items: (orderResponse.products || orderItems).map(item => ({
+            nome: item.nome || item.name,
+            name: item.nome || item.name,
+            preco: Number(item.preco || item.preço || item.price) || 0,
+            price: Number(item.preco || item.preço || item.price) || 0,
+            quantidade: Number(item.quantidade || item.quantity) || 0,
+            quantity: Number(item.quantidade || item.quantity) || 0,
+            imagem: item.imagem || item.image,
+            image: item.imagem || item.image,
+          })),
+          total: orderResponse.total,
+          totalcomimposto: orderResponse.totalcomimposto,
+        }
       }
+      
+      navigate('/order-confirmation', { state: confirmationData })
     }
-    
-    navigate('/order-confirmation', { state: confirmationData })
   }
 
   return (

@@ -172,7 +172,7 @@ function Cart() {
                 })
               }}
             >
-              Finalizar Compra
+              Ir para o resumo do pedido
             </button>
           </>
         )}

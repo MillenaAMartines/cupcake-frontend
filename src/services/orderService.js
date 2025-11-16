@@ -2,7 +2,14 @@ import api from './authService'
 
 export const orderService = {
   createOrder: async (orderData) => {
-    return api.post('/orders', orderData)
+    // Formatar dados no formato esperado pelo contrato
+    const formattedData = {
+      items: orderData.items.map(item => ({
+        productId: item.productId,
+        quantity: item.quantity,
+      })),
+    }
+    return api.post('/order', formattedData)
   },
 
   getOrders: async () => {

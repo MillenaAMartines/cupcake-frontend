@@ -80,7 +80,10 @@ function OrderConfirmation() {
                 <div className="order-item-quantity">{item.quantidade || item.quantity}x</div>
               </div>
               <div className="order-item-price">
-                {formatPrice((item.preco || item.price) * (item.quantidade || item.quantity))}
+                {formatPrice(
+                  (Number(item.preco || item.preço || item.price) || 0) * 
+                  (Number(item.quantidade || item.quantity) || 0)
+                )}
               </div>
             </div>
           ))}

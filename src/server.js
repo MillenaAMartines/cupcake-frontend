@@ -178,6 +178,35 @@ export function makeServer({ environment = 'development' } = {}) {
           },
         }
       })
+
+      // Mock do endpoint de criação de pedido
+      this.post('/order', (schema, request) => {
+        const { items } = JSON.parse(request.requestBody)
+        const products = []
+        let total = 0
+
+        items.forEach((item) => {
+          const product = schema.products.find(item.productId.toString())
+          if (product) {
+            const itemTotal = product.preco * item.quantity
+            total += itemTotal
+            products.push({
+              nome: product.nome,
+              id: parseInt(product.id),
+              imagem: product.imagem,
+              preço: product.preco,
+              quantidade: item.quantity,
+            })
+          }
+        })
+
+        return {
+          id: Date.now().toString(),
+          products,
+          total: parseFloat(total.toFixed(2)),
+          totalcomimposto: parseFloat((total * 1.1).toFixed(2)),
+        }
+      })
     },
   })
 
