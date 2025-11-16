@@ -2,11 +2,11 @@ import api from './authService'
 
 export const productService = {
   getAllProducts: async () => {
-    return api.get('/posts')
+    return api.get('/products')
   },
 
   getProductById: async (id) => {
-    return api.get(`/posts/${id}`)
+    return api.get(`/products/${id}`)
   },
 }
 

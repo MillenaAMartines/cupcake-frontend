@@ -20,8 +20,9 @@ function Products() {
     try {
       const response = await getAllProducts()
       
-      if (response.data && Array.isArray(response.data) && response.data.length > 0) {
-        const mappedProducts = response.data.map((item) => ({
+      // O endpoint retorna { products: [...] }
+      if (response.data && response.data.products && Array.isArray(response.data.products) && response.data.products.length > 0) {
+        const mappedProducts = response.data.products.map((item) => ({
           id: item.id,
           nome: item.nome || item.name || item.title || 'Cupcake',
           preco: item.preco || item.price || item.valor || 0,
@@ -29,65 +30,11 @@ function Products() {
         }))
         setProducts(mappedProducts)
       } else {
-        const mockProducts = [
-          {
-            id: 1,
-            nome: 'Cupcake de Morango',
-            preco: 9.90,
-            imagem: 'https://via.placeholder.com/200x200?text=Cupcake+Morango',
-          },
-          {
-            id: 2,
-            nome: 'Cupcake de Chocolate',
-            preco: 8.50,
-            imagem: 'https://via.placeholder.com/200x200?text=Cupcake+Chocolate',
-          },
-          {
-            id: 3,
-            nome: 'Cupcake de Baunilha',
-            preco: 7.90,
-            imagem: 'https://via.placeholder.com/200x200?text=Cupcake+Baunilha',
-          },
-          {
-            id: 4,
-            nome: 'Cupcake de Framboesa',
-            preco: 10.90,
-            imagem: 'https://via.placeholder.com/200x200?text=Cupcake+Framboesa',
-          },
-        ]
-        setProducts(mockProducts)
+        setError('Nenhum produto encontrado.')
       }
     } catch (err) {
       console.error('Erro ao carregar produtos:', err)
       setError('Erro ao carregar produtos. Tente novamente.')
-      
-      const mockProducts = [
-        {
-          id: 1,
-          nome: 'Cupcake de Morango',
-          preco: 9.90,
-          imagem: 'https://via.placeholder.com/200x200?text=Cupcake+Morango',
-        },
-        {
-          id: 2,
-          nome: 'Cupcake de Chocolate',
-          preco: 8.50,
-          imagem: 'https://via.placeholder.com/200x200?text=Cupcake+Chocolate',
-        },
-        {
-          id: 3,
-          nome: 'Cupcake de Baunilha',
-          preco: 7.90,
-          imagem: 'https://via.placeholder.com/200x200?text=Cupcake+Baunilha',
-        },
-        {
-          id: 4,
-          nome: 'Cupcake de Framboesa',
-          preco: 10.90,
-          imagem: 'https://via.placeholder.com/200x200?text=Cupcake+Framboesa',
-        },
-      ]
-      setProducts(mockProducts)
     } finally {
       setLoading(false)
     }

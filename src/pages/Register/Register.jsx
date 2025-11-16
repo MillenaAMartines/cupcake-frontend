@@ -48,12 +48,12 @@ function Register() {
       console.log('Resposta do servidor:', response.data)
       setSuccess('Cadastro realizado com sucesso!')
       
-      setNome('')
-      setSobrenome('')
-      setEmail('')
-      setEmailConfirmacao('')
-      setSenha('')
-      setSenhaConfirmacao('')
+      // setNome('')
+      // setSobrenome('')
+      // setEmail('')
+      // setEmailConfirmacao('')
+      // setSenha('')
+      // setSenhaConfirmacao('')
     } catch (err) {
       console.error('Erro ao fazer cadastro:', err)
       setError(err.response?.data?.message || 'Erro ao fazer cadastro. Tente novamente.')
