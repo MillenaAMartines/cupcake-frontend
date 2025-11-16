@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useNavigate, useLocation, Link } from 'react-router-dom'
-import { getCart, clearCart } from '../../services/cartService'
+import { getCartFromStorage, clearCart } from '../../utils/cartStorage'
 import { createOrder } from '../../services/orderService'
 import './OrderSummary.css'
 
@@ -22,23 +22,15 @@ function OrderSummary() {
     }
   }, [location.state])
 
-  const loadCartItems = async () => {
+  const loadCartItems = () => {
     setLoading(true)
     setError('')
 
     try {
-      const response = await getCart()
+      const cartItems = getCartFromStorage()
       
-      if (response.data && Array.isArray(response.data) && response.data.length > 0) {
-        const mappedItems = response.data.map((item) => ({
-          id: item.id,
-          productId: item.productId || item.product_id,
-          nome: item.nome || item.name || item.product?.nome || item.product?.name || 'Cupcake',
-          preco: item.preco || item.price || item.product?.preco || item.product?.price || 0,
-          imagem: item.imagem || item.image || item.product?.imagem || item.product?.image || 'https://via.placeholder.com/200x200?text=Cupcake',
-          quantidade: item.quantidade || item.quantity || 1,
-        }))
-        setOrderItems(mappedItems)
+      if (cartItems && cartItems.length > 0) {
+        setOrderItems(cartItems)
       } else {
         setError('Carrinho vazio. Adicione itens antes de finalizar o pedido.')
       }
@@ -100,7 +92,7 @@ function OrderSummary() {
                    Date.now().toString().slice(-6)
       
       try {
-        await clearCart()
+        clearCart()
       } catch (clearError) {
         console.error('Erro ao limpar carrinho:', clearError)
       }

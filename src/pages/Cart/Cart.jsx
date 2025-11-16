@@ -1,6 +1,10 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { getCart, updateCartItem, removeFromCart } from '../../services/cartService'
+import { 
+  getCartFromStorage, 
+  updateCartItemQuantity, 
+  removeCartItem 
+} from '../../utils/cartStorage'
 import './Cart.css'
 
 function Cart() {
@@ -13,89 +17,23 @@ function Cart() {
     loadCart()
   }, [])
 
-  const loadCart = async () => {
+  const loadCart = () => {
     setLoading(true)
     setError('')
 
     try {
-      const response = await getCart()
-      
-      if (response.data && Array.isArray(response.data) && response.data.length > 0) {
-        const mappedItems = response.data.map((item) => ({
-          id: item.id,
-          productId: item.productId || item.product_id,
-          nome: item.nome || item.name || item.product?.nome || item.product?.name || 'Cupcake',
-          preco: item.preco || item.price || item.product?.preco || item.product?.price || 0,
-          imagem: item.imagem || item.image || item.product?.imagem || item.product?.image || 'https://via.placeholder.com/200x200?text=Cupcake',
-          quantidade: item.quantidade || item.quantity || 1,
-        }))
-        setCartItems(mappedItems)
-      } else {
-        const mockCartItems = [
-          {
-            id: 1,
-            productId: 1,
-            nome: 'Cupcake de Morango',
-            preco: 10.00,
-            imagem: 'https://via.placeholder.com/200x200?text=Cupcake+Morango',
-            quantidade: 1,
-          },
-          {
-            id: 2,
-            productId: 2,
-            nome: 'Cupcake de Chocolate',
-            preco: 12.00,
-            imagem: 'https://via.placeholder.com/200x200?text=Cupcake+Chocolate',
-            quantidade: 1,
-          },
-          {
-            id: 3,
-            productId: 3,
-            nome: 'Cupcake de Baunilha',
-            preco: 8.00,
-            imagem: 'https://via.placeholder.com/200x200?text=Cupcake+Baunilha',
-            quantidade: 1,
-          },
-        ]
-        setCartItems(mockCartItems)
-      }
+      const cartItems = getCartFromStorage()
+      setCartItems(cartItems)
     } catch (err) {
       console.error('Erro ao carregar carrinho:', err)
       setError('Erro ao carregar carrinho. Tente novamente.')
-      
-      const mockCartItems = [
-        {
-          id: 1,
-          productId: 1,
-          nome: 'Cupcake de Morango',
-          preco: 10.00,
-          imagem: 'https://via.placeholder.com/200x200?text=Cupcake+Morango',
-          quantidade: 1,
-        },
-        {
-          id: 2,
-          productId: 2,
-          nome: 'Cupcake de Chocolate',
-          preco: 12.00,
-          imagem: 'https://via.placeholder.com/200x200?text=Cupcake+Chocolate',
-          quantidade: 1,
-        },
-        {
-          id: 3,
-          productId: 3,
-          nome: 'Cupcake de Baunilha',
-          preco: 8.00,
-          imagem: 'https://via.placeholder.com/200x200?text=Cupcake+Baunilha',
-          quantidade: 1,
-        },
-      ]
-      setCartItems(mockCartItems)
+      setCartItems([])
     } finally {
       setLoading(false)
     }
   }
 
-  const handleQuantityChange = async (itemId, newQuantity) => {
+  const handleQuantityChange = (itemId, newQuantity) => {
     if (newQuantity < 1) {
       return
     }
@@ -104,36 +42,28 @@ function Cart() {
     setError('')
 
     try {
-      await updateCartItem(itemId, newQuantity)
-      setCartItems((prevItems) =>
-        prevItems.map((item) =>
-          item.id === itemId ? { ...item, quantidade: newQuantity } : item
-        )
-      )
+      const updatedCart = updateCartItemQuantity(itemId, newQuantity)
+      setCartItems(updatedCart)
     } catch (err) {
       console.error('Erro ao atualizar quantidade:', err)
       setError('Erro ao atualizar quantidade. Tente novamente.')
-      setCartItems((prevItems) =>
-        prevItems.map((item) =>
-          item.id === itemId ? { ...item, quantidade: newQuantity } : item
-        )
-      )
+      loadCart() // Recarrega o carrinho em caso de erro
     } finally {
       setLoading(false)
     }
   }
 
-  const handleRemoveItem = async (itemId) => {
+  const handleRemoveItem = (itemId) => {
     setLoading(true)
     setError('')
 
     try {
-      await removeFromCart(itemId)
-      setCartItems((prevItems) => prevItems.filter((item) => item.id !== itemId))
+      const updatedCart = removeCartItem(itemId)
+      setCartItems(updatedCart)
     } catch (err) {
       console.error('Erro ao remover item:', err)
       setError('Erro ao remover item. Tente novamente.')
-      setCartItems((prevItems) => prevItems.filter((item) => item.id !== itemId))
+      loadCart() // Recarrega o carrinho em caso de erro
     } finally {
       setLoading(false)
     }

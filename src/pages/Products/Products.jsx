@@ -1,16 +1,39 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { getAllProducts } from '../../services/productService'
+import { addItemToCart, getCartItemCount } from '../../utils/cartStorage'
 import './Products.css'
 
 function Products() {
   const [products, setProducts] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [cartItemCount, setCartItemCount] = useState(0)
   const navigate = useNavigate()
 
   useEffect(() => {
     loadProducts()
+    loadCartCount()
+
+    // Atualiza o contador quando a página recebe foco (ex: ao voltar do carrinho)
+    const handleFocus = () => {
+      loadCartCount()
+    }
+
+    // Atualiza o contador quando o localStorage é modificado (ex: em outra aba)
+    const handleStorageChange = (e) => {
+      if (e.key === 'cupcake_cart' || !e.key) {
+        loadCartCount()
+      }
+    }
+
+    window.addEventListener('focus', handleFocus)
+    window.addEventListener('storage', handleStorageChange)
+    
+    return () => {
+      window.removeEventListener('focus', handleFocus)
+      window.removeEventListener('storage', handleStorageChange)
+    }
   }, [])
 
   const loadProducts = async () => {
@@ -40,9 +63,21 @@ function Products() {
     }
   }
 
+  const loadCartCount = () => {
+    const count = getCartItemCount()
+    setCartItemCount(count)
+  }
+
   const handleAddToCart = (product) => {
-    console.log('Adicionar ao carrinho:', product)
-    alert(`${product.nome} adicionado ao carrinho!`)
+    try {
+      addItemToCart(product, 1)
+      alert(`${product.nome} adicionado ao carrinho!`)
+      // Atualiza o contador após adicionar o item
+      loadCartCount()
+    } catch (err) {
+      console.error('Erro ao adicionar ao carrinho:', err)
+      alert('Erro ao adicionar produto ao carrinho. Tente novamente.')
+    }
   }
 
   const formatPrice = (price) => {
@@ -57,23 +92,28 @@ function Products() {
       <div className="products-content">
         <div className="products-header">
           <h1 className="products-title">Vitrine de Cupcakes</h1>
-          <button 
-            className="cart-icon-button"
-            onClick={() => navigate('/cart')}
-            aria-label="Ir para o carrinho de compras"
-          >
-            <svg 
-              className="cart-icon" 
-              viewBox="0 0 24 24" 
-              fill="none" 
-              xmlns="http://www.w3.org/2000/svg"
+          <div className="cart-button-wrapper">
+            <button 
+              className="cart-icon-button"
+              onClick={() => navigate('/cart')}
+              aria-label="Ir para o carrinho de compras"
             >
-              <path 
-                d="M7 18C5.9 18 5.01 18.9 5.01 20C5.01 21.1 5.9 22 7 22C8.1 22 9 21.1 9 20C9 18.9 8.1 18 7 18ZM1 2V4H3L6.6 11.59L5.25 14.04C5.09 14.32 5 14.65 5 15C5 16.1 5.9 17 7 17H19V15H7.42C7.28 15 7.17 14.89 7.17 14.75L7.2 14.63L8.1 13H16.55C17.3 13 17.96 12.59 18.3 11.97L21.88 5.48C22.25 4.82 21.77 4 21.01 4H6.21L5.27 2H1ZM17 18C15.9 18 15.01 18.9 15.01 20C15.01 21.1 15.9 22 17 22C18.1 22 19 21.1 19 20C19 18.9 18.1 18 17 18Z" 
-                fill="currentColor"
-              />
-            </svg>
-          </button>
+              <svg 
+                className="cart-icon" 
+                viewBox="0 0 24 24" 
+                fill="none" 
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path 
+                  d="M7 18C5.9 18 5.01 18.9 5.01 20C5.01 21.1 5.9 22 7 22C8.1 22 9 21.1 9 20C9 18.9 8.1 18 7 18ZM1 2V4H3L6.6 11.59L5.25 14.04C5.09 14.32 5 14.65 5 15C5 16.1 5.9 17 7 17H19V15H7.42C7.28 15 7.17 14.89 7.17 14.75L7.2 14.63L8.1 13H16.55C17.3 13 17.96 12.59 18.3 11.97L21.88 5.48C22.25 4.82 21.77 4 21.01 4H6.21L5.27 2H1ZM17 18C15.9 18 15.01 18.9 15.01 20C15.01 21.1 15.9 22 17 22C18.1 22 19 21.1 19 20C19 18.9 18.1 18 17 18Z" 
+                  fill="currentColor"
+                />
+              </svg>
+              {cartItemCount > 0 && (
+                <span className="cart-badge">{cartItemCount}</span>
+              )}
+            </button>
+          </div>
         </div>
         
         {loading && (

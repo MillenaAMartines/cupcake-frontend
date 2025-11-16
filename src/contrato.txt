@@ -1,0 +1,99 @@
+/auth/register
+
+POST - Cadastro e exxecucoes
+GET - Consultas
+PATCH - Atualização parcial
+PUT - Atualização total
+DELETE - Exclusão
+
+
+{
+    "nome": "João",
+    "sobrenome": "da Silva",
+    "email": "joao@gmail.com",
+    "senha": "123456"
+}
+
+
+{
+    user: {
+        id: 1,
+        nome: "João",
+        sobrenome: "da Silva",
+        email: "joao@gmail.com",
+    },
+    token: "123456",
+    message: "Usuário cadastrado com sucesso"
+}
+
+
+
+
+/products
+GET 
+
+{
+    "products": [
+        {
+            "id": 1,
+            "nome": "Cupcake de Morango",
+            "preco": 9.90,
+            "imagem": "https://via.placeholder.com/200x200?text=Cupcake+Morango"
+        },
+        {
+            "id": 2,
+            "nome": "Cupcake de Chocolate",
+            "preco": 8.50,
+            "imagem": "https://via.placeholder.com/200x200?text=Cupcake+Chocolate"
+        }
+    ]
+}
+
+/products/:id/details
+
+{
+    "product": {
+        "id": 1,
+        "nome": "Cupcake de Morango",
+        "preco": 9.90,
+        "imagem": "https://via.placeholder.com/200x200?text=Cupcake+Morango",
+        "descricao": "Delicioso cupcake com massa fofinha de baunilha, coberto com um creme suave de morango e decorado com fruta natural.",
+    }
+}
+
+
+/order 
+
+POST
+headers: Authorization: Bearer <token>
+request body:
+{
+    "items": [
+        {
+            "productId": 1,
+            "quantity": 1,
+        },
+         {
+            "productId": 1,
+            "quantity": 1,
+        }
+    ]
+}
+
+
+response 
+{ 
+
+    "id": "1",
+    "products": [
+        {
+            "nome": "", 
+            "id": "", 
+            "imagem": "", 
+            "preço": "", 
+            "quantidade": ""
+        }
+    ],
+    "total": "",
+    "totalcomimposto":""
+}
