@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react'
-import { useParams } from 'react-router-dom'
+import { useParams, useNavigate } from 'react-router-dom'
 import { getProductById } from '../../services/productService'
+import { addItemToCart } from '../../utils/cartStorage'
 import './ProductDetail.css'
 
 function ProductDetail() {
   const { id } = useParams()
+  const navigate = useNavigate()
   const [product, setProduct] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -43,11 +45,28 @@ function ProductDetail() {
   }
 
   const handleAddToCart = () => {
-    console.log('Adicionar ao carrinho:', product)
-    setSuccess(`${product.nome} adicionado ao carrinho!`)
-    setTimeout(() => {
-      setSuccess('')
-    }, 3000)
+    // Verificar se o usuário está logado
+    const token = localStorage.getItem('auth_token')
+    
+    if (!token) {
+      alert('Você precisa estar logado para adicionar itens ao carrinho.\n\nPor favor, faça login para continuar.')
+      navigate('/login')
+      return
+    }
+
+    try {
+      addItemToCart(product, 1)
+      setSuccess(`${product.nome} adicionado ao carrinho!`)
+      setTimeout(() => {
+        setSuccess('')
+      }, 3000)
+    } catch (err) {
+      console.error('Erro ao adicionar ao carrinho:', err)
+      setError('Erro ao adicionar produto ao carrinho. Tente novamente.')
+      setTimeout(() => {
+        setError('')
+      }, 3000)
+    }
   }
 
   const formatPrice = (price) => {

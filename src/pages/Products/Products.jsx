@@ -69,6 +69,15 @@ function Products() {
   }
 
   const handleAddToCart = (product) => {
+    // Verificar se o usuário está logado
+    const token = localStorage.getItem('auth_token')
+    
+    if (!token) {
+      alert('Você precisa estar logado para adicionar itens ao carrinho.\n\nPor favor, faça login para continuar.')
+      navigate('/login')
+      return
+    }
+
     try {
       addItemToCart(product, 1)
       alert(`${product.nome} adicionado ao carrinho!`)
