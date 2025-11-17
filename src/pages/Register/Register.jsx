@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { register } from '../../services/authService'
 import './Register.css'
 
 function Register() {
+  const navigate = useNavigate()
   const [nome, setNome] = useState('')
   const [sobrenome, setSobrenome] = useState('')
   const [email, setEmail] = useState('')
@@ -48,12 +49,10 @@ function Register() {
       console.log('Resposta do servidor:', response.data)
       setSuccess('Cadastro realizado com sucesso!')
       
-      // setNome('')
-      // setSobrenome('')
-      // setEmail('')
-      // setEmailConfirmacao('')
-      // setSenha('')
-      // setSenhaConfirmacao('')
+      // Redirecionar para a tela de produtos após 1 segundo
+      setTimeout(() => {
+        navigate('/products')
+      }, 1000)
     } catch (err) {
       console.error('Erro ao fazer cadastro:', err)
       setError(err.response?.data?.message || 'Erro ao fazer cadastro. Tente novamente.')
