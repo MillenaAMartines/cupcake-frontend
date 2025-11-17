@@ -59,13 +59,8 @@
   color: #6b2c91;
   margin: 0 0 40px 0;
   line-height: 1.2;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.cart-title span {
-  display: block;
+  text-align: center;
+  white-space: nowrap;
 }
 
 .cart-items {
@@ -280,6 +275,7 @@
   .cart-title {
     font-size: 2rem;
     margin-bottom: 32px;
+    white-space: normal;
   }
 
   .cart-item {

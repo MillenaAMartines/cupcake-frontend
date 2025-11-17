@@ -100,10 +100,7 @@ function Cart() {
             />
           </svg>
         </Link>
-        <h1 className="cart-title">
-          <span>Carrinho de</span>
-          <span>Compras</span>
-        </h1>
+        <h1 className="cart-title">Carrinho de Compras</h1>
 
         {loading && cartItems.length === 0 && (
           <div className="loading-message">Carregando carrinho...</div>

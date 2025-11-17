@@ -29,10 +29,44 @@
   line-height: 1.2;
 }
 
-.cart-button-wrapper {
+.header-buttons {
   position: absolute;
   top: 0;
   right: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.login-icon-button {
+  background: linear-gradient(135deg, #d81b60 0%, #c2185b 100%);
+  border: none;
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(216, 27, 96, 0.3);
+  color: white;
+  padding: 0;
+  position: relative;
+}
+
+.login-icon-button:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 20px rgba(216, 27, 96, 0.4);
+}
+
+.login-icon-button:active {
+  transform: translateY(0) scale(1);
+}
+
+.login-icon {
+  width: 28px;
+  height: 28px;
 }
 
 .cart-icon-button {
@@ -224,6 +258,20 @@
 
   .products-title {
     font-size: 2rem;
+  }
+
+  .header-buttons {
+    gap: 8px;
+  }
+
+  .login-icon-button {
+    width: 48px;
+    height: 48px;
+  }
+
+  .login-icon {
+    width: 24px;
+    height: 24px;
   }
 
   .cart-icon-button {

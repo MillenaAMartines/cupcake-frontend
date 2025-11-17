@@ -129,6 +129,24 @@
   padding: 40px 0;
 }
 
+.payment-info-message {
+  margin-top: 32px;
+  padding: 24px 20px;
+  background: #f5e6f0;
+  border-radius: 16px;
+  text-align: center;
+  border: 1px solid rgba(107, 44, 145, 0.15);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.payment-info-message p {
+  margin: 0;
+  color: #6b2c91;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
 @media (max-width: 480px) {
   .order-confirmation-card {
     padding: 32px 24px;
@@ -168,6 +186,15 @@
 
   .order-item-price {
     font-size: 1rem;
+  }
+
+  .payment-info-message {
+    margin-top: 24px;
+    padding: 16px;
+  }
+
+  .payment-info-message p {
+    font-size: 0.9rem;
   }
 }
 

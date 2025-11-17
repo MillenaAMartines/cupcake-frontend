@@ -29,7 +29,7 @@ function ProductDetail() {
         preco: productData.preco || productData.price || productData.valor || 0,
         imagem: productData.imagem || productData.image || productData.img || 'https://via.placeholder.com/400x400?text=Cupcake',
         descricao: productData.descricao || productData.description || productData.desc || 'Delicioso cupcake artesanal.',
-        ingredientes: productData.ingredientes || productData.ingredients || 'Ingredientes não informados.',
+        ingredientes: productData.ingredientes || productData.ingredients || 'Massa feita com farinha de trigo, açúcar, manteiga, ovos, leite, essência, fermento em pó e sal.Cobertura preparada com manteiga sem sal, açúcar de confeiteiro e essência.Contém glúten, lactose e ovos. Ingredientes com carboidratos: farinha de trigo e açúcar.',
       }
       
       setProduct(mappedProduct)

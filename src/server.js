@@ -24,61 +24,61 @@ export function makeServer({ environment = 'development' } = {}) {
         id: '1',
         nome: 'Cupcake de Morango',
         preco: 9.90,
-        imagem: 'https://thumbs.dreamstime.com/b/ilustra%C3%A7%C3%A3o-de-cupcake-belo-desenho-animado-baunilha-e-cereja-do-vetor-esbo%C3%A7ada-266042392.jpg?w=768',
+        imagem: 'https://www.canva.com/design/DAG46iJgFkQ/oLc4_D8ljJ7Wm61smLJy7g/view?utm_content=DAG46iJgFkQ&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h82c2989c51',
       })
       server.create('product', {
         id: '2',
         nome: 'Cupcake de Chocolate',
         preco: 8.50,
-        imagem: 'https://thumbs.dreamstime.com/b/ilustra%C3%A7%C3%A3o-de-cupcake-belo-desenho-animado-baunilha-e-cereja-do-vetor-esbo%C3%A7ada-266042392.jpg?w=768',
+        imagem: 'https://www.canva.com/design/DAG46oWQEE4/kJprPrPK2QHxiFb-sfKf3Q/view?utm_content=DAG46oWQEE4&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h70f2ba7667',
       })
       server.create('product', {
         id: '3',
         nome: 'Cupcake de Baunilha',
         preco: 7.99,
-        imagem: 'https://thumbs.dreamstime.com/b/ilustra%C3%A7%C3%A3o-de-cupcake-belo-desenho-animado-baunilha-e-cereja-do-vetor-esbo%C3%A7ada-266042392.jpg?w=768',
+        imagem: 'https://www.canva.com/design/DAG46oJZclo/2dVSLfulEF0kZNMmMAHWpg/view?utm_content=DAG46oJZclo&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h35a843c00c',
       })
       server.create('product', {
         id: '4',
         nome: 'Cupcake de Limão',
         preco: 8.00,
-        imagem: 'https://thumbs.dreamstime.com/b/ilustra%C3%A7%C3%A3o-de-cupcake-belo-desenho-animado-baunilha-e-cereja-do-vetor-esbo%C3%A7ada-266042392.jpg?w=768',
+        imagem: 'https://www.canva.com/design/DAG46aaxefI/LHN_miBHKksf-vyRAJ8NUQ/view?utm_content=DAG46aaxefI&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hfb4d1164d4',
       })
       server.create('product', {
         id: '5',
-        nome: 'Cupcake de Mirtilo',
+        nome: 'Cupcake de Frutas Vermelhas',
         preco: 9.50,
-        imagem: 'https://thumbs.dreamstime.com/b/ilustra%C3%A7%C3%A3o-de-cupcake-belo-desenho-animado-baunilha-e-cereja-do-vetor-esbo%C3%A7ada-266042392.jpg?w=768',
+        imagem: 'https://www.canva.com/design/DAG46cbTEeo/d6mv8HaRyc0VXe8z8VuSGQ/view?utm_content=DAG46cbTEeo&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h0c46b54876',
       })
       server.create('product', {
         id: '6',
-        nome: 'Cupcake de Coco',
+        nome: 'Cupcake de banana',
         preco: 8.30,
-        imagem: 'https://thumbs.dreamstime.com/b/ilustra%C3%A7%C3%A3o-de-cupcake-belo-desenho-animado-baunilha-e-cereja-do-vetor-esbo%C3%A7ada-266042392.jpg?w=768',
+        imagem: 'https://www.canva.com/design/DAG46WP9GQs/8iknjjjbBh_gpcS9eooHvg/view?utm_content=DAG46WP9GQs&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h726e013b77',
       })
       server.create('product', {
         id: '7',
         nome: 'Cupcake Red Velvet',
         preco: 10.00,
-        imagem: 'https://thumbs.dreamstime.com/b/ilustra%C3%A7%C3%A3o-de-cupcake-belo-desenho-animado-baunilha-e-cereja-do-vetor-esbo%C3%A7ada-266042392.jpg?w=768',
+        imagem: 'https://www.canva.com/design/DAG46Yi87rU/QQ0ROyMxMPhXx8LS-1OhuA/view?utm_content=DAG46Yi87rU&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h3d13864134',
       })
       server.create('product', {
         id: '8',
-        nome: 'Cupcake de Cenoura',
+        nome: 'Cupcake de Coco',
         preco: 7.70,
-        imagem: 'https://thumbs.dreamstime.com/b/ilustra%C3%A7%C3%A3o-de-cupcake-belo-desenho-animado-baunilha-e-cereja-do-vetor-esbo%C3%A7ada-266042392.jpg?w=768',
+        imagem: 'https://www.canva.com/design/DAG46cTPahI/E2c4n9fF66nHKheATIxP4Q/view?utm_content=DAG46cTPahI&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hdd9af5d682',
       })
       server.create('product', {
         id: '9',
         nome: 'Cupcake de Amendoim',
         preco: 9.20,
-        imagem: 'https://thumbs.dreamstime.com/b/ilustra%C3%A7%C3%A3o-de-cupcake-belo-desenho-animado-baunilha-e-cereja-do-vetor-esbo%C3%A7ada-266042392.jpg?w=768',
+        imagem: 'https://www.canva.com/design/DAG46Vm5RLQ/RMh0QKQOV3UzqNr1F8ljkg/view?utm_content=DAG46Vm5RLQ&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=he3986d61c9',
       })
       server.create('product', {
         id: '10',
         nome: 'Cupcake de Caramelo Salgado',
         preco: 10.50,
-        imagem: 'https://thumbs.dreamstime.com/b/ilustra%C3%A7%C3%A3o-de-cupcake-belo-desenho-animado-baunilha-e-cereja-do-vetor-esbo%C3%A7ada-266042392.jpg?w=768',
+        imagem: 'https://www.canva.com/design/DAG46Q7I-ps/18uVyLrm8tyUM9utgSHUgQ/view?utm_content=DAG46Q7I-ps&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h047b76a857',
       })
     },
 

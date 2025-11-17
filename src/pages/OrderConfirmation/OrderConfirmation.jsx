@@ -88,6 +88,12 @@ function OrderConfirmation() {
             </div>
           ))}
         </div>
+
+        <div className="payment-info-message">
+          <p>
+          Em breve você receberá no e-mail cadastrado todas as informações necessárias para concluir o pagamento do seu pedido.
+          </p>
+        </div>
       </div>
     </div>
   )
