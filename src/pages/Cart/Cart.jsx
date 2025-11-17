@@ -34,7 +34,7 @@ function Cart() {
   }
 
   const handleQuantityChange = (itemId, newQuantity) => {
-    if (newQuantity < 1) {
+    if (newQuantity < 0) {
       return
     }
 
@@ -131,7 +131,7 @@ function Cart() {
                       <button
                         className="quantity-button"
                         onClick={() => handleQuantityChange(item.id, item.quantidade - 1)}
-                        disabled={loading || item.quantidade <= 1}
+                        disabled={loading}
                       >
                         -
                       </button>
