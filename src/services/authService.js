@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 const api = axios.create({
-  baseURL: import.meta.env.DEV ? '/api' : 'https://jsonplaceholder.typicode.com',
+  baseURL: 'http://localhost:8000/',
   timeout: 10000,
   headers: {
     'Content-Type': 'application/json',
